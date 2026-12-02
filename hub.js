@@ -10,6 +10,7 @@
     const about = document.getElementById("about");
     const notes = document.getElementById("notes");
     const reading = document.getElementById("reading");
+    const extras = document.getElementById("extras");
     const themeToggle = document.querySelector(".theme-toggle");
     const tiles = Array.from(home.querySelectorAll(".tile"));
     const motion = typeof motionOK !== "undefined" && motionOK;
@@ -23,7 +24,7 @@
         kickoff: "Kick off",
         contact: "Transfer request",
     };
-    const ALIASES = { top: "home", main: "home", notes: "about", reading: "about", pitch: "kickoff", squad: "binder", formation: "binder" };
+    const ALIASES = { top: "home", main: "home", notes: "about", reading: "about", extras: "about", pitch: "kickoff", squad: "binder", formation: "binder" };
     let current = null;
 
     function count(name, title) {
@@ -240,6 +241,7 @@
         hero.appendChild(playerWrap);
         about.appendChild(notes);
         about.appendChild(reading);
+        if (extras) about.appendChild(extras);
         retitle();
         current = null;
         show(screenFor(location.hash));

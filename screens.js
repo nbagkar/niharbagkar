@@ -104,6 +104,7 @@
         ["playstyles", "PlayStyles"],
         ["bio", "Bio"],
         ["reading", "Reading"],
+        ["extras", "Extras"],
     ];
     const pfTabs = el("div", "pf-tabs");
     pfTabs.setAttribute("role", "tablist");

@@ -988,8 +988,51 @@ a {
     color: var(--ink-soft);
 }
 
+/* Extras: certifications, volunteering, languages */
+
+.extras {
+    padding: 0 0 clamp(4rem, 9vw, 7rem);
+}
+
+.extras-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: start;
+}
+
+.extras-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1.2rem clamp(1.2rem, 3vw, 2.4rem);
+}
+
+.extras-list {
+    list-style: none;
+    margin-top: 0.5rem;
+}
+
+.extras-list li {
+    padding: 0.45rem 0;
+    line-height: 1.3;
+    border-top: 1px solid var(--rule, rgba(0, 0, 0, 0.12));
+}
+
+.extras-list strong {
+    display: block;
+}
+
+.extras-list span {
+    color: var(--ink-soft);
+}
+
 @media (max-width: 760px) {
     .reading-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .extras-grid,
+    .extras-cols {
         grid-template-columns: 1fr;
     }
 

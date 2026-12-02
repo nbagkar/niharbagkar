@@ -114,6 +114,7 @@
 .hub #about > .about-grid,
 .hub #about > .notes,
 .hub #about > .reading,
+.hub #about > .extras,
 .hub #path > .wrap,
 .hub #index > .wrap,
 .hub #contact > .wrap {
@@ -179,8 +180,33 @@
 .hub #about[data-tab="bio"] .useful,
 .hub #about:not([data-tab="reading"]) > .reading,
 .hub #about[data-tab="reading"] > .about-grid,
-.hub #about[data-tab="reading"] > .notes {
+.hub #about[data-tab="reading"] > .notes,
+.hub #about:not([data-tab="extras"]) > .extras,
+.hub #about[data-tab="extras"] > .about-grid,
+.hub #about[data-tab="extras"] > .notes {
     display: none;
+}
+
+/* Extras: certifications, volunteering and languages in the overview's panel. */
+.hub #about > .extras {
+    grid-area: a;
+    padding: 1rem 0 0;
+}
+
+.hub #about .extras-grid {
+    display: block;
+    width: auto;
+    margin: 0 clamp(1rem, 3vw, 2.4rem) 1rem;
+}
+
+.hub #about .extras .section-head {
+    display: none;
+}
+
+@media (min-width: 761px) {
+    .hub #about .extras-cols {
+        grid-template-columns: 1.3fr 1.3fr 0.8fr;
+    }
 }
 
 /* Reading: the shelf takes the panel the overview uses. */
