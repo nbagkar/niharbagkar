@@ -354,15 +354,18 @@
         return button;
     });
 
-    // Awards go three to a shelf with name plates, or five to a shelf with
-    // just the trophies when the window is too short for three shelves.
+    // Awards go three to a shelf with name plates, or onto two shelves of just
+    // trophies (at least five to a shelf) when the window is short.
     const compactShelves = window.matchMedia("(max-height: 900px) and (min-width: 761px)");
     const awardItems = items.filter((item, i) => pieces[i].kind === "award");
 
     function layoutShelves() {
-        const perRow = compactShelves.matches ? 5 : 3;
+        const n = awardItems.length;
+        const perRow = compactShelves.matches ? Math.max(5, Math.ceil(n / 2)) : 3;
         const holder = cab.querySelector(".cab-awards");
         cab.dataset.perRow = String(perRow);
+        cab.dataset.compact = String(compactShelves.matches);
+        cab.style.setProperty("--per-row", String(perRow));
         holder.replaceChildren();
         for (let start = 0; start < awardItems.length; start += perRow) {
             const row = el("div", "cab-row");
