@@ -948,13 +948,9 @@
     padding: 1.3rem 0.2rem 0.6rem;
 }
 
+/* Publications share the awards' three-to-a-shelf grid and spotlights. */
 .cab-books {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 66%;
     justify-content: start;
-    background:
-        radial-gradient(ellipse 22% 95% at 16.7% 0, rgba(255, 236, 170, 0.2), transparent),
-        radial-gradient(ellipse 22% 95% at 50% 0, rgba(255, 236, 170, 0.2), transparent);
 }
 
 .cab-item {
