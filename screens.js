@@ -304,6 +304,7 @@
                 name: link.textContent.trim(),
                 where: item.querySelector(".where").textContent.trim(),
                 href: link.getAttribute("href"),
+                blurb: item.querySelector(".blurb")?.textContent.trim() || "",
             };
         }),
     ];
@@ -320,6 +321,7 @@
             <div class="cab-spot"><span class="cab-big"></span></div>
             <p class="cab-where"></p>
             <h3 class="cab-name"></h3>
+            <p class="cab-blurb" hidden></p>
             <a class="btn cab-link" target="_blank" rel="noopener" hidden>Read it <span aria-hidden="true">&nearr;</span></a>
             <p class="cab-progress"></p>
         </aside>`;
@@ -400,9 +402,14 @@
         }
         cab.querySelector(".cab-where").textContent = piece.where;
         cab.querySelector(".cab-name").textContent = piece.name;
+        const blurb = cab.querySelector(".cab-blurb");
+        blurb.textContent = piece.blurb || "";
+        blurb.hidden = !piece.blurb;
         const link = cab.querySelector(".cab-link");
         link.hidden = piece.kind !== "book";
         if (piece.href) link.href = piece.href;
+        // The blurb and link make the plaque taller, so re-fit the screen to the window.
+        fitScreen();
         replay(cab.querySelector(".cab-plaque"), "is-spinning");
         if (byUser) {
             sound("tab");

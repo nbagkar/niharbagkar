@@ -1111,7 +1111,8 @@
 }
 
 .cab-plaque.is-spinning .cab-where,
-.cab-plaque.is-spinning .cab-name {
+.cab-plaque.is-spinning .cab-name,
+.cab-plaque.is-spinning .cab-blurb {
     animation: screen-rise 0.4s ease 0.2s both;
 }
 
@@ -1125,6 +1126,16 @@
     font-weight: 600;
     line-height: 1.05;
     letter-spacing: -0.02em;
+}
+
+.cab-blurb {
+    max-width: 30ch;
+    line-height: 1.35;
+    color: var(--ink-soft);
+}
+
+.cab-blurb[hidden] {
+    display: none;
 }
 
 .cab-link {

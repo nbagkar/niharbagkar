@@ -1118,11 +1118,17 @@ a {
 
 .contents li {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: 0.6rem;
     padding: 0.55rem 0;
     font-size: var(--text);
     line-height: 1.35;
+}
+
+.contents .blurb {
+    flex-basis: 100%;
+    color: var(--ink-soft);
 }
 
 .contents a {
